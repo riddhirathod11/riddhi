@@ -1,0 +1,24 @@
+Question: Why should the restaurant's data be passed through navigation arguments rather than making a fresh network call on the detail screen? Describe the Flutter approach 
+you would use, and explain one trade-off this introduces when the dataset is very large.
+
+Answer: Restaurant data should be passed through navigation arguments instead of making a fresh network  call because it reduces unnecessary API requests, saves internet data,
+improves loading speed, and provides  a smoother user experience. It also avoids waiting for the same restaurant information to load again on the detail screen.
+
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => RestaurantDetailScreen(
+      restaurant: restaurant,
+    ),
+  ),
+);
+
+The Detail Screen receives the restaurant object and displays its menu, rating, and estimated delivery time.
+
+Trade-off: If the dataset is very large, passing the complete object can increase memory usage and affect app performance. In that case, passing only the restaurant ID
+and fetching the required details is a better approach.
+
+
+
+
+
