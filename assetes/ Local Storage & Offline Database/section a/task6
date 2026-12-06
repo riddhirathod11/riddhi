@@ -1,0 +1,44 @@
+Question: Walk through the asynchronous sequence of the delete operation: how you call the database method, how you update the widget's state, and how you handle the
+scenario where the database throws an exception midway through the operation.
+
+Answer: In Flutter, SQLite delete operations are asynchronous, so we use async and await to perform the database operation without blocking the UI. After deleting
+the order, we update the widget state using setState() to refresh the saved orders list immediately.
+
+1. Call the Database Method:
+
+Use a delete method with the order ID and await to wait for the database operation to complete.
+await db.delete(
+  'orders',
+  where: 'id = ?',
+  whereArgs: [orderId],
+);
+
+2. Update Widget State:
+
+After successful deletion, call setState() to remove the order from the displayed list and refresh the screen.
+setState(() {
+  orders.removeWhere((order) => order['id'] == orderId);
+});
+3. Handle Exceptions:
+
+Use try-catch to handle database errors. If deletion fails, show an error message and keep the order in the list.
+try {
+  await deleteOrder(orderId);
+
+  setState(() {
+    orders.removeWhere((order) => order['id'] == orderId);
+  });
+} catch (e) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('Failed to delete order')),
+  );
+}
+
+4. Asynchronous Sequence:
+1. User taps the Cancel Order button.
+2. Database delete method is called.
+3. await waits for the operation.
+4. If successful, setState() refreshes the list.
+5. If an exception occurs, catch handles the error and displays a message.
+Conclusion: Using async, await, setState(), and try-catch ensures safe database deletion, immediate UI updates after successful deletion, and proper error
+handling without crashing the application.
