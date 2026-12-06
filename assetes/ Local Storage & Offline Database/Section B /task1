@@ -1,0 +1,157 @@
+Build a two-screen Flutter app where a home screen lists restaurant entries and tapping any entry navigates to a detail screen displaying that restaurant's data. 
+(Foundational —single-concept: navigation with argument passing.)
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Restaurant App',
+      theme: ThemeData(
+        primarySwatch: Colors.orange,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+// Home Screen
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  final List<Map<String, dynamic>> restaurants = const [
+    {
+      'name': 'Pizza Palace',
+      'cuisine': 'Italian',
+      'rating': 4.5,
+    },
+    {
+      'name': 'Burger King',
+      'cuisine': 'Fast Food',
+      'rating': 4.2,
+    },
+    {
+      'name': 'Spice Garden',
+      'cuisine': 'Indian',
+      'rating': 4.8,
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Restaurant List'),
+        backgroundColor: Colors.orange,
+      ),
+      body: ListView.builder(
+        itemCount: restaurants.length,
+        itemBuilder: (context, index) {
+          final restaurant = restaurants[index];
+
+          return Card(
+            margin: const EdgeInsets.all(10),
+            child: ListTile(
+              leading: const Icon(
+                Icons.restaurant,
+                color: Colors.orange,
+                size: 35,
+              ),
+              title: Text(restaurant['name']),
+              subtitle: Text(
+                'Cuisine: ${restaurant['cuisine']}',
+              ),
+              trailing: Text(
+                '⭐ ${restaurant['rating']}',
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      restaurant: restaurant,
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+// Detail Screen
+class DetailScreen extends StatelessWidget {
+  final Map<String, dynamic> restaurant;
+
+  const DetailScreen({
+    super.key,
+    required this.restaurant,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Restaurant Details'),
+        backgroundColor: Colors.orange,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.restaurant_menu,
+              size: 70,
+              color: Colors.orange,
+            ),
+            const SizedBox(height: 20),
+
+            Text(
+              'Restaurant Name: ${restaurant['name']}',
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            Text(
+              'Rating: ${restaurant['rating']} ⭐',
+              style: const TextStyle(fontSize: 20),
+            ),
+
+            const SizedBox(height: 15),
+
+            Text(
+              'Cuisine: ${restaurant['cuisine']}',
+              style: const TextStyle(fontSize: 18),
+            ),
+
+            const SizedBox(height: 30),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Back to Home'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
