@@ -1,0 +1,227 @@
+Build a Flutter form screen that collects a delivery address and phone number with client-side validation and shows a confirmation summary on successful submission.
+(Applied — form widgets combined with state and validation logic.)
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Delivery Address',
+      theme: ThemeData(
+        primarySwatch: Colors.orange,
+      ),
+      home: const AddressScreen(),
+    );
+  }
+}
+
+class AddressScreen extends StatefulWidget {
+  const AddressScreen({super.key});
+
+  @override
+  State<AddressScreen> createState() => _AddressScreenState();
+}
+
+class _AddressScreenState extends State<AddressScreen> {
+
+  // Form Key
+  final _formKey = GlobalKey<FormState>();
+
+  // Controllers
+  final addressController = TextEditingController();
+  final phoneController = TextEditingController();
+
+  // Submitted data
+  String submittedAddress = '';
+  String submittedPhone = '';
+
+  bool isSubmitted = false;
+
+  // Submit Form
+  void submitForm() {
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        submittedAddress = addressController.text;
+        submittedPhone = phoneController.text;
+        isSubmitted = true;
+      });
+    }
+  }
+
+  // Dispose Controllers
+  @override
+  void dispose() {
+    addressController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Delivery Address Form'),
+        backgroundColor: Colors.orange,
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+
+        child: Form(
+          key: _formKey,
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              const Text(
+                'Enter Delivery Details',
+                style: TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Address Field
+              TextFormField(
+                controller: addressController,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'Delivery Address',
+                  hintText: 'Enter your full address',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.location_on),
+                ),
+
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Please enter delivery address';
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 20),
+
+              // Phone Number Field
+              TextFormField(
+                controller: phoneController,
+                keyboardType: TextInputType.number,
+                maxLength: 10,
+
+                decoration: const InputDecoration(
+                  labelText: 'Phone Number',
+                  hintText: 'Enter 10 digit phone number',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.phone),
+                  counterText: '',
+                ),
+
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter phone number';
+                  }
+
+                  if (!RegExp(r'^[0-9]{10}$').hasMatch(value)) {
+                    return 'Enter exactly 10 numeric digits';
+                  }
+
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 25),
+
+              // Submit Button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: submitForm,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: const Text(
+                    'Submit Address',
+                    style: TextStyle(fontSize: 18),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Confirmation Summary
+              if (isSubmitted)
+                Card(
+                  color: Colors.orange.shade50,
+                  elevation: 3,
+
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+
+                        const Text(
+                          'Address Confirmation',
+                          style: TextStyle(
+                            fontSize: 21,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        const Divider(),
+
+                        Text(
+                          'Delivery Address:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        Text(submittedAddress),
+
+                        const SizedBox(height: 15),
+
+                        const Text(
+                          'Phone Number:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        Text(submittedPhone),
+
+                        const SizedBox(height: 10),
+
+                        const Text(
+                          'Address Submitted Successfully!',
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
