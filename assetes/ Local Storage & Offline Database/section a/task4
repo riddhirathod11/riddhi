@@ -1,0 +1,32 @@
+Question: How does maintaining selectedIndex using setState in the parent widget differ from managing it through a Provider? What specific problem arises when 
+setState alone is used and the user deep-links directly into the Orders tab from a push notification?
+
+Answer:Using `setState()` in the parent widget manages the selected tab index locally. Whenever the user selects a different tab, `setState()` updates the 
+`selectedIndex` and rebuilds the UI.
+
+Using Provider manages the selected index through a shared state, allowing multiple widgets and screens to access and update the selected tab without directly 
+depending on the parent widget.
+
+1. Using setState():
+
+- Manages the selected tab locally.
+- Updates the UI when the tab changes.
+- Suitable for simple navigation.
+- State is limited to the widget and its lifecycle.
+
+2. Using Provider:
+
+- Manages selected tab state globally or across multiple widgets.
+- Makes state accessible from different screens.
+- Reduces unnecessary dependency on parent widgets.
+- Makes state management easier in larger applications.
+
+3. Problem with setState and Deep Linking:
+
+If a user opens the Orders tab directly through a push notification, `setState()` alone may not update the selected index automatically. The app might open the
+wrong tab because the default selected index is still Home (0).
+
+With Provider, we can update the selected index to Orders before displaying the screen, ensuring the correct tab is selected.
+
+Conclusion: `setState()` is suitable for simple local state management, while Provider is better for shared navigation state and handling deep links from push
+notifications.
