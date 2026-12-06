@@ -1,0 +1,29 @@
+Question: Justify the choice of GridView.builder for the Home tab and ListView.builder for the Search results screen. Explain how the crossAxisCount and itemExtent
+properties affect scroll performance, and describe what happens if Column is used instead of a builder constructor for a list of 200 items.
+
+Answer:
+`GridView.builder` is suitable for the Home tab because it displays products or restaurant items in a grid layout with multiple columns. It creates items only
+when needed, which improves memory usage and scrolling performance.
+`ListView.builder` is suitable for the Search Results screen because it displays search results in a vertical list, making it easy to view and scroll through 
+items.
+
+1. GridView\.builder:
+
+- Displays items in multiple columns and rows.
+- `crossAxisCount` defines the number of columns in the grid.
+- A higher `crossAxisCount` displays more items in each row.
+- It helps organize items and provides efficient scrolling.
+
+2. ListView\.builder:
+
+- Displays items in a vertical list.
+- `itemExtent` defines the fixed height of each list item.
+- It helps Flutter calculate item positions efficiently and improves scrolling performance.
+
+3. Using Column Instead of Builder:
+
+If we use `Column` for 200 items, all 200 items are created at once. This increases memory usage, can reduce app performance, and may cause overflow errors.
+Unlike builder constructors, `Column` does not create items lazily.
+
+Conclusion: `GridView.builder` is best for grid layouts, and `ListView.builder` is best for vertical lists. Both builder constructors improve performance by 
+creating items only when needed.
