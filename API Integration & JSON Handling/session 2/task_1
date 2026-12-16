@@ -1,0 +1,126 @@
+1.<p>Add a counter ElevatedButton labelled 'Taps: 0' and a Text 'Fetched in N ms' to your home screen. Change 'Load products' to run a `Stopwatch` around `await http.
+get(...)` for https://dummyjson.com/products?limit=30&delay=2000 and show the elapsed milliseconds using setState. While the request runs, tap the counter at least 5 
+times and confirm the screen does not freeze. Keep everything in 'catalogue_app'. Hint: After an `await`, check `if (!mounted) return;` before calling setState.</p>
+
+
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int taps = 0;
+  int elapsedMilliseconds = 0;
+  bool isLoading = false;
+
+  Future<void> loadProducts() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    Stopwatch stopwatch = Stopwatch()..start();
+
+    try {
+      final response = await http.get(
+        Uri.parse(
+          'https://dummyjson.com/products?limit=30&delay=2000',
+        ),
+      );
+
+      stopwatch.stop();
+
+      if (!mounted) return;
+
+      setState(() {
+        elapsedMilliseconds = stopwatch.elapsedMilliseconds;
+        isLoading = false;
+      });
+
+      debugPrint('Status Code: ${response.statusCode}');
+      debugPrint('Fetched in $elapsedMilliseconds ms');
+    } catch (e) {
+      stopwatch.stop();
+
+      if (!mounted) return;
+
+      setState(() {
+        elapsedMilliseconds = stopwatch.elapsedMilliseconds;
+        isLoading = false;
+      });
+
+      debugPrint('Error: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Catalogue App'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  taps++;
+                });
+              },
+              child: Text('Taps: $taps'),
+            ),
+
+            const SizedBox(height: 20),
+
+            Text(
+              'Fetched in $elapsedMilliseconds ms',
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: isLoading ? null : loadProducts,
+              child: Text(
+                isLoading ? 'Loading...' : 'Load products',
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            if (isLoading)
+              const CircularProgressIndicator(),
+          ],
+        ),
+      ),
+    );
+  }
+}
