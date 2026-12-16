@@ -1,0 +1,134 @@
+3.<p>Build a Flutter screen in 'lib/main.dart' of 'catalogue_app' titled 'API Request Log' that shows your three calls from 'api_fact_sheet.dart' as Cards in a
+ListView. Each Card shows the method, URL, status code and meaning, with a Chip that is green for 2xx and orange for 4xx. Run it on the emulator and check all three 
+Cards. Hint: If the two `main` functions clash, import with `show apiCalls, statusMeaning`. Constraint: Make no network call; use the Maps you typed.</p>
+
+
+// Task 3: API Request Log
+
+import 'package:flutter/material.dart';
+
+import 'api_fact_sheet.dart'
+    show apiCalls, statusMeaning;
+
+void main() {
+  runApp(const CatalogueApp());
+}
+
+class CatalogueApp extends StatelessWidget {
+  const CatalogueApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Catalogue App',
+
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
+      ),
+
+      home: const ApiRequestLog(),
+    );
+  }
+}
+
+class ApiRequestLog extends StatelessWidget {
+  const ApiRequestLog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('API Request Log'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+
+      body: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: apiCalls.length,
+
+        itemBuilder: (context, index) {
+          final call = apiCalls[index];
+
+          final int statusCode = call['statusCode'];
+
+          // Set Chip color
+          final Color chipColor =
+              statusCode >= 200 && statusCode < 300
+                  ? Colors.green
+                  : statusCode >= 400 && statusCode < 500
+                      ? Colors.orange
+                      : Colors.red;
+
+          return Card(
+            elevation: 4,
+            margin: const EdgeInsets.symmetric(
+              vertical: 10,
+            ),
+
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+
+                children: [
+                  Text(
+                    'API Call ${index + 1}',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  Text(
+                    'Method: ${call['method']}',
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    'URL: ${call['url']}',
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  Text(
+                    'Status Code: $statusCode',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    'Meaning: ${statusMeaning(statusCode)}',
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  Chip(
+                    label: Text(
+                      '$statusCode',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    backgroundColor: chipColor,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
