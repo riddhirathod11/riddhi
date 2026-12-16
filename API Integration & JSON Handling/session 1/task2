@@ -1,0 +1,92 @@
+2.<p>Extend 'lib/api_fact_sheet.dart' with a top-level `List<Map<String, dynamic>> apiCalls` holding three calls: the product above,
+https://dummyjson.com/products/99999 (a product that does not exist) and https://dummyjson.com/http/401 (a test URL that answers 401). Read each real status code in 
+DevTools. Add `String statusMeaning(int code)` using a switch for 200, 401, 404 and 500 plus a default, and print every call's status code with its meaning. 
+Hint: In a classic `switch`, each case must end with `return` or `break`.</p>
+
+
+// Task 1 and Task 2: API Fact Sheet
+
+Map<String, dynamic> apiFactSheet = {
+  'request': {
+    'method': 'GET',
+    'url': 'https://dummyjson.com/products/1',
+    'host': 'dummyjson.com',
+    'path': '/products/1',
+  },
+  'response': {
+    'statusCode': 200,
+    'contentType': 'application/json',
+    'id': 1,
+    'title': 'Essence Mascara Lash Princess',
+    'price': 9.99,
+    'category': 'beauty',
+  },
+};
+
+// Three API calls
+List<Map<String, dynamic>> apiCalls = [
+  {
+    'method': 'GET',
+    'url': 'https://dummyjson.com/products/1',
+    'statusCode': 200,
+  },
+  {
+    'method': 'GET',
+    'url': 'https://dummyjson.com/products/99999',
+    'statusCode': 404,
+  },
+  {
+    'method': 'GET',
+    'url': 'https://dummyjson.com/http/401',
+    'statusCode': 401,
+  },
+];
+
+// Status meaning function
+String statusMeaning(int code) {
+  switch (code) {
+    case 200:
+      return 'OK - Request Successful';
+
+    case 401:
+      return 'Unauthorized';
+
+    case 404:
+      return 'Not Found';
+
+    case 500:
+      return 'Internal Server Error';
+
+    default:
+      return 'Unknown Status Code';
+  }
+}
+
+void main() {
+  print('========== API FACT SHEET ==========');
+
+  print('\nREQUEST DETAILS');
+  print('Method       : ${apiFactSheet['request']['method']}');
+  print('Full URL     : ${apiFactSheet['request']['url']}');
+  print('Host         : ${apiFactSheet['request']['host']}');
+  print('Path         : ${apiFactSheet['request']['path']}');
+
+  print('\nRESPONSE DETAILS');
+  print('Status Code  : ${apiFactSheet['response']['statusCode']}');
+  print('Content Type : ${apiFactSheet['response']['contentType']}');
+  print('ID           : ${apiFactSheet['response']['id']}');
+  print('Title        : ${apiFactSheet['response']['title']}');
+  print('Price        : ${apiFactSheet['response']['price']}');
+  print('Category     : ${apiFactSheet['response']['category']}');
+
+  print('\n========== ALL API CALLS ==========');
+
+  for (var call in apiCalls) {
+    int code = call['statusCode'];
+
+    print('\nMethod  : ${call['method']}');
+    print('URL     : ${call['url']}');
+    print('Status  : $code');
+    print('Meaning : ${statusMeaning(code)}');
+  }
+}
