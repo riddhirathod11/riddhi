@@ -1,0 +1,144 @@
+2.<p>Add a loading state to `ProductListScreen`: a `bool isLoading` that starts as true, a centred `CircularProgressIndicator` until the products arrive, then the 
+list. Temporarily put `await Future.delayed(const Duration(seconds: 2));` at the start of your loader, confirm the spinner shows for about 2 seconds, then remove the
+delay. Hint: Set `isLoading = false` inside the same setState that stores the products.</p>
+
+
+import 'package:flutter/material.dart';
+import '../product.dart';
+import '../product_api.dart';
+
+class ProductListScreen extends StatefulWidget {
+  const ProductListScreen({super.key});
+
+  @override
+  State<ProductListScreen> createState() =>
+      _ProductListScreenState();
+}
+
+class _ProductListScreenState extends State<ProductListScreen> {
+  List<Product> products = [];
+
+  bool isLoading = true;
+  String errorMessage = '';
+
+  @override
+  void initState() {
+    super.initState();
+    loadProducts();
+  }
+
+  Future<void> loadProducts() async {
+    try {
+      // Temporary delay to test loading spinner
+      await Future.delayed(const Duration(seconds: 2));
+
+      List<Product> data = await fetchProducts();
+
+      if (!mounted) return;
+
+      setState(() {
+        products = data;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        errorMessage = e.toString();
+        isLoading = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Product Catalogue'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+
+      body: isLoading
+          ? const Center(
+              child: CircularProgressIndicator(),
+            )
+          : errorMessage.isNotEmpty
+              ? Center(
+                  child: Text('Error: $errorMessage'),
+                )
+              : products.isEmpty
+                  ? const Center(
+                      child: Text('No products found'),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(12),
+                      itemCount: products.length,
+                      itemBuilder: (context, index) {
+                        Product product = products[index];
+
+                        double inrPrice = product.price * 83;
+
+                        return Card(
+                          elevation: 3,
+                          margin: const EdgeInsets.only(bottom: 12),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Row(
+                              children: [
+                                Image.network(
+                                  product.thumbnail,
+                                  width: 100,
+                                  height: 100,
+                                  fit: BoxFit.cover,
+                                  errorBuilder:
+                                      (context, error, stackTrace) {
+                                    return const SizedBox(
+                                      width: 100,
+                                      height: 100,
+                                      child: Icon(
+                                        Icons.image_not_supported,
+                                      ),
+                                    );
+                                  },
+                                ),
+
+                                const SizedBox(width: 15),
+
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        product.title,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Price: ₹${inrPrice.toStringAsFixed(2)}',
+                                        style: const TextStyle(
+                                          color: Colors.green,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 5),
+                                      Text(
+                                        'Category: ${product.category}',
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+    );
+  }
+}
