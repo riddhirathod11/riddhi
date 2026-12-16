@@ -1,0 +1,50 @@
+1.<p>Create a Flutter project named 'catalogue_app' and add 'lib/api_fact_sheet.dart', a plain Dart program with a Map describing one real API call: the request
+(method, full URL, host, path) and the response (status code, content type, and the id, title, price and category from the body). Open https://dummyjson.com/products/1 in your 
+browser, read the values in DevTools (Network tab), and print an aligned fact sheet. Run it with `dart run lib/api_fact_sheet.dart`. Hint: Reload the page with the Network tab
+already open. Constraint: Do not use any package.</p>
+
+File: lib/api_fact_sheet.dart:--
+
+// Task 1: API Fact Sheet
+
+void main() {
+  Map<String, dynamic> apiFactSheet = {
+    'request': {
+      'method': 'GET',
+      'url': 'https://dummyjson.com/products/1',
+      'host': 'dummyjson.com',
+      'path': '/products/1',
+    },
+    'response': {
+      'statusCode': 200,
+      'contentType': 'application/json',
+      'id': 1,
+      'title': 'Essence Mascara Lash Princess',
+      'price': 9.99,
+      'category': 'beauty',
+    },
+  };
+
+  print('========== API FACT SHEET ==========');
+
+  print('\nREQUEST DETAILS');
+  print('Method       : ${apiFactSheet['request']['method']}');
+  print('Full URL     : ${apiFactSheet['request']['url']}');
+  print('Host         : ${apiFactSheet['request']['host']}');
+  print('Path         : ${apiFactSheet['request']['path']}');
+
+  print('\nRESPONSE DETAILS');
+  print('Status Code  : ${apiFactSheet['response']['statusCode']}');
+  print('Content Type : ${apiFactSheet['response']['contentType']}');
+  print('ID           : ${apiFactSheet['response']['id']}');
+  print('Title        : ${apiFactSheet['response']['title']}');
+  print('Price        : ${apiFactSheet['response']['price']}');
+  print('Category     : ${apiFactSheet['response']['category']}');
+
+  print('====================================');
+}
+
+Run command:
+flutter create catalogue_app
+cd catalogue_app
+dart run lib/api_fact_sheet.dart
