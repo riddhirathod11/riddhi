@@ -1,0 +1,28 @@
+2.<p>Add the `http` package and write `Future<http.Response> postNotice(String title, String message)` in 'lib/notice_api.dart': a POST to https://jsonplaceholder.
+typicode.com/posts with the header `Content-Type: application/json; charset=UTF-8` and a `jsonEncode` body with `title`, `body` (the message) and `userId` 1. On a 
+valid form, call it; for status 201 show a green SnackBar 'Notice posted (ref #id)' using the decoded `id`, otherwise a red SnackBar with the code. Test once with
+the URL ending '/postz'. Hint: A Map passed as `body` is sent as form fields, not JSON.</p>
+
+
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+Future<http.Response> postNotice(String title, String message) async {
+  final url = Uri.parse(
+    'https://jsonplaceholder.typicode.com/posts',
+  );
+
+  final response = await http.post(
+    url,
+    headers: {
+      'Content-Type': 'application/json; charset=UTF-8',
+    },
+    body: jsonEncode({
+      'title': title,
+      'body': message,
+      'userId': 1,
+    }),
+  );
+
+  return response;
+}
