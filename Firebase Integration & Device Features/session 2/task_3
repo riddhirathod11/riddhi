@@ -1,0 +1,27 @@
+3.<p>Connect 'homechef_hub' to Firebase. Create a Firebase project on the free Spark plan named 'homechef-hub-' plus your initials, register its Android app with your
+project's own application ID, add the configuration file the way class showed, add `firebase_core`, and call `Firebase.initializeApp()` in `main()` so the app still 
+launches on the emulator. Hint: Call `WidgetsFlutterBinding.ensureInitialized()` first; after adding config files stop and run again, not hot reload. 
+Constraint: Never add billing or enter a card.</p>
+
+
+
+Answer: Steps to Connect Flutter Project with Firebase
+Created a new Firebase project named homechef-hub- followed by my initials.
+
+Selected the Spark (Free) Plan.
+
+Registered the Android app using my project's application ID.
+
+Downloaded the google-services.json file.
+
+Added the file inside the android/app folder.
+
+Added the firebase_core dependency to pubspec.yaml.
+
+Configured the Google Services Gradle plugin.
+
+Added WidgetsFlutterBinding.ensureInitialized() before Firebase initialization in main().
+
+Called await Firebase.initializeApp() to connect Firebase.
+
+Stopped and restarted the app on the emulator to apply the configuration.
